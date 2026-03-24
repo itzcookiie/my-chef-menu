@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-8">
+      <input name="recipeSearch" width="100%"/>
+    </div>
+    <div class="col-2">
+      <ng-template #content let-modal>
+        <div class="modal-header">
+          <h4 class="modal-title" id="modal-basic-title">Profile update</h4>
+          <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <div class="modal-body">
+          <app-recipe-form (onSubmit)="onSubmit($event)"></app-recipe-form>
+        </div>
+      </ng-template>
+
+      <button class="btn btn-lg btn-outline-primary" (click)="open(content)">Launch demo modal</button>
+
+      <hr/>
+
+      <pre>{{ closeResult() }}</pre>
+    </div>
+    <div class="col-2">
+      <button>Pick one</button>
+    </div>
+  </div>
+  <app-recipe-list [recipes]="recipes()" (onRecipeSelect)="onRecipeSelect.emit($event)"></app-recipe-list>
+</div>

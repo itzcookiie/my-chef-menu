@@ -1,0 +1,5 @@
+@if (selectedRecipe(); as recipe) {
+  <app-recipe-details [recipe]="recipe" (onRecipeSelect)="onRecipeSelect($event)"></app-recipe-details>
+} @else {
+  <app-landing-page (onRecipeSelect)="onRecipeSelect($event)"></app-landing-page>
+}

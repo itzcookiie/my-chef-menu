@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <div class="row py-4 mb-4">
+    <div class="col">
+      <button class="btn btn-outline-primary" (click)="onRecipeSelect.emit(null)">Go back</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      {{ recipe()!.name }}
+      @for (image of recipeImages(); track image) {
+        <div class="col-3">
+          <div class="card" style="width: 18rem;">
+            <img [src]="image" class="card-img-top" alt="">
+          </div>
+        </div>
+      }
+    </div>
+    <div class="col">
+      <div class="row">
+        <div class="col">
+          {{ recipe()!.ingredients }}
+        </div>
+        <div class="col">
+          {{ recipe()!.instructions }}
+        </div>
+        <div class="col">
+          @for (video of recipeVideos(); track video) {
+            <div class="col-3">
+              <div class="card" style="width: 18rem;">
+                <video [src]="video" class="card-img-top" alt=""></video>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

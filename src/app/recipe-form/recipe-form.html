@@ -1,0 +1,31 @@
+<form class="mt-3" (submit)="handleSubmit($event)">
+  <div class="mb-3">
+    <label for="recipeName" class="form-label">Name</label>
+    <input #nameField type="text" class="form-control" id="recipeName" aria-describedby="recipeName"
+    >
+  </div>
+  <div class="mb-3">
+    <label for="ingredients" class="form-label">Ingredients</label>
+    <textarea #ingredientsField class="form-control" id="ingredients" required cols="4"></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="instructions" class="form-label">Instructions</label>
+    <textarea #instructionsField class="form-control" id="instructions" required cols="4"></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="images" class="form-label">Images</label>
+    <input #imagesField type="file" class="form-control" id="images" multiple>
+  </div>
+  <div class="mb-3">
+    <label for="videos" class="form-label">Videos</label>
+    <input #videosField type="file" class="form-control" id="videos" multiple>
+  </div>
+  <div class="mb-3">
+    <label for="tags" class="form-label">Tags</label>
+    <input #tagsField class="form-control" id="tags">
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+
+
